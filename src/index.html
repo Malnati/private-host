@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Publicar mensagem · Private Host</title>
+    <style nonce="__NONCE__">
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f7fb;
+        color: #18223a;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      header,
+      .brand,
+      .access,
+      .row,
+      .meta,
+      button,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        padding: 0 max(5vw, 20px);
+        height: 74px;
+        border-bottom: 1px solid #dfe4ef;
+        background: white;
+      }
+      .brand {
+        font-weight: 720;
+        font-size: 19px;
+        letter-spacing: -0.6px;
+        gap: 10px;
+      }
+      .access,
+      footer {
+        gap: 7px;
+        color: #526078;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      main {
+        max-width: 660px;
+        margin: clamp(36px, 10vh, 118px) auto 30px;
+        padding: 0 18px;
+      }
+      article {
+        border: 1px solid #dce2ed;
+        background: white;
+        border-radius: 22px;
+        box-shadow:
+          0 10px 34px #1d30530a,
+          0 2px 4px #1d305305;
+        overflow: hidden;
+      }
+      .intro {
+        position: relative;
+        padding: 36px 36px 28px;
+        background: linear-gradient(110deg, #f9fbff, #edf1ff);
+        border-bottom: 1px solid #e2e7f3;
+      }
+      .art {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: 33%;
+      }
+      h1 {
+        position: relative;
+        font-size: clamp(22px, 4vw, 30px);
+        letter-spacing: -1px;
+        line-height: 1.2;
+        margin: 0 0 16px;
+      }
+      .meta {
+        gap: 10px;
+        font-size: 14px;
+        color: #4d5872;
+      }
+      code {
+        color: #354ec3;
+        font:
+          600 14px ui-monospace,
+          monospace;
+      }
+      .sep {
+        height: 14px;
+        border-left: 1px solid #c6cde0;
+        margin: 0 3px;
+      }
+      form {
+        padding: 30px 36px 32px;
+      }
+      label {
+        font-weight: 640;
+      }
+      output {
+        color: #63718a;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      textarea {
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.5;
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        resize: vertical;
+        min-height: 144px;
+        height: 180px;
+        max-height: 55vh;
+        border: 1px solid #c8d0e0;
+        border-radius: 12px;
+        margin: 10px 0 22px;
+        color: inherit;
+        background: #fcfdff;
+      }
+      textarea::placeholder {
+        color: #748098;
+      }
+      textarea:focus,
+      button:focus-visible {
+        outline: 3px solid #dce4ff;
+        border-color: #4665dd;
+      }
+      button {
+        background: #344fd4;
+        color: white;
+        font: inherit;
+        font-weight: 640;
+        border: 0;
+        border-radius: 10px;
+        gap: 10px;
+        padding: 12px 24px;
+        cursor: pointer;
+      }
+      button:hover:enabled {
+        background: #253db9;
+      }
+      button:disabled {
+        background: #5269ca;
+        cursor: default;
+      }
+      #status {
+        margin: 0 16px 0 0;
+        font-size: 14px;
+        color: #21654f;
+      }
+      #status.bad,
+      output.bad {
+        color: #a72b37;
+      }
+      footer {
+        justify-content: center;
+        margin-top: 20px;
+      }
+      @media (max-width: 520px) {
+        header {
+          height: 62px;
+        }
+        .brand {
+          font-size: 16px;
+          gap: 6px;
+        }
+        .access {
+          font-size: 11px;
+          gap: 4px;
+        }
+        form,
+        .intro {
+          padding: 24px 20px;
+        }
+        .art {
+          width: 23%;
+          height: 66%;
+        }
+        .meta {
+          font-size: 13px;
+          gap: 7px;
+        }
+        code {
+          font-size: 13px;
+        }
+        textarea {
+          height: 210px;
+        }
+        .actions {
+          flex-direction: column-reverse;
+          gap: 12px;
+        }
+        button {
+          justify-content: center;
+          width: 100%;
+        }
+        #status {
+          margin: 0;
+        }
+        #status:empty {
+          display: none;
+        }
+      }
+      @media (max-width: 370px) {
+        .art {
+          display: none;
+        }
+        .meta {
+          gap: 4px;
+        }
+        .access svg {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#354fd4" />
+          <path d="M6 12 16 6l10 6-10 6z" fill="white" />
+          <path
+            d="m7 17 9 5 9-5M7 21l9 5 9-5"
+            stroke="#fff"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Private Host
+      </div>
+      <div class="access">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#267760"
+          stroke-width="1.9"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5z" />
+          <path d="m8 11 3 3 5-5" />
+        </svg>
+        Cloudflare Access
+      </div>
+    </header>
+    <main>
+      <article>
+        <div class="intro">
+          <svg class="art" viewBox="0 0 198 140" aria-hidden="true">
+            <defs>
+              <pattern
+                id="grid"
+                width="13"
+                height="13"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="3" cy="3" r="1" fill="#536ada" opacity=".18" />
+              </pattern>
+            </defs>
+            <rect width="198" height="140" fill="url(#grid)" />
+            <path
+              d="M-3 118C58 113 57 69 32 85S48 137 110 75"
+              stroke="#788de4"
+              stroke-width="1.7"
+              fill="none"
+              stroke-dasharray="4 5"
+              stroke-linecap="round"
+            />
+            <path fill="#869bfa" d="m76 57 84-28-52 49-2 20-9-29z" />
+            <path fill="#283eaf" d="m106 98 2-20 52-49z" />
+            <path fill="#4765eb" d="m108 78 52-49-21 68z" />
+            <path fill="#fff" d="m97 69 63-40-52 49-2 20z" />
+          </svg>
+          <h1>Publicar mensagem</h1>
+          <div class="meta">
+            Publicador <code>dev</code><span class="sep"></span>Tópico
+            <code>private</code>
+          </div>
+        </div>
+        <form>
+          <div class="row">
+            <label for="message">Message</label
+            ><output id="count" aria-live="off">0 / 16.384 bytes</output>
+          </div>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Digite sua mensagem de teste…"
+            required
+            aria-describedby="count"
+            autocomplete="off"
+          ></textarea>
+          <div class="row actions">
+            <p id="status" role="status"></p>
+            <button disabled>
+              Send
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 2 2 9l9 4 4 9zM11 13 22 2" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </article>
+      <footer>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+        </svg>
+        private-topic.aneety.com
+      </footer>
+    </main>
+    <script nonce="__NONCE__">
+      const field = document.querySelector("#message");
+      const send = document.querySelector("button");
+      const count = document.querySelector("#count");
+      const statusText = document.querySelector("#status");
+      function report(text, bad = false) {
+        statusText.textContent = text;
+        statusText.classList.toggle("bad", bad);
+      }
+      function validate() {
+        const size = new TextEncoder().encode(field.value).length;
+        count.textContent = size.toLocaleString("pt-BR") + " / 16.384 bytes";
+        count.classList.toggle("bad", size > 16384);
+        send.disabled = field.readOnly || !field.value.trim() || size > 16384;
+      }
+      field.addEventListener("input", () => {
+        report("");
+        validate();
+      });
+      document
+        .querySelector("form")
+        .addEventListener("submit", async (event) => {
+          event.preventDefault();
+          validate();
+          if (send.disabled) return;
+          field.readOnly = true;
+          send.disabled = true;
+          report("Enviando…");
+          try {
+            const response = await fetch("/api/send", {
+              method: "POST",
+              body: field.value,
+              redirect: "manual",
+              signal: AbortSignal.timeout(18000),
+            });
+            if (
+              response.type === "opaqueredirect" ||
+              [401, 403].includes(response.status)
+            ) {
+              report(
+                "Sessão expirada. Copie o texto e recarregue a página para entrar.",
+                true,
+              );
+              return;
+            }
+            const data = await response.json();
+            if (
+              response.status === 201 &&
+              /^[a-f0-9]{32}$/.test(data.id) &&
+              Number.isSafeInteger(data.expires)
+            ) {
+              report("Mensagem publicada. Confira a caixa no PWA.");
+              field.value = "";
+            } else if (!response.ok && typeof data.error === "string") {
+              report(data.error, true);
+            } else {
+              throw new Error();
+            }
+          } catch {
+            report(
+              "Envio sem confirmação. Confira a caixa no PWA e a conexão antes de reenviar.",
+              true,
+            );
+          } finally {
+            field.readOnly = false;
+            validate();
+            field.focus();
+          }
+        });
+      validate();
+    </script>
+  </body>
+</html>

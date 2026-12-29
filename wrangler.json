@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "private-host",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "private-host.aneety.com", "custom_domain": true }],
+  "services": [{ "binding": "TOPIC", "service": "private-topic" }],
+  "vars": {
+    "ACCESS_AUD": "1bf30fad786be35aac5d6b2d9231844bf702de86a3d5b09fc5a2f4715ba02bfe"
+  },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }]
+}
