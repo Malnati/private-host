@@ -1,6 +1,13 @@
 # Private Host
 
-Abra [private-host.aneety.com](https://private-host.aneety.com), entre pelo Cloudflare Access, escreva no campo **Message** e clique em **Send**. A página simula o publicador `dev` do ambiente de desenvolvimento. As mensagens chegam à caixa real dos aparelhos aprovados em `private`.
+<p align="center">
+  <a href="https://private-host.aneety.com/">private-host.aneety.com</a><br>
+  <a href="https://private-host.aneety.com/">
+    <img src="docs/private-host-qr.svg" alt="QR Code para abrir o Private Host" width="185" height="185">
+  </a>
+</p>
+
+Entre pelo Cloudflare Access, escreva no campo **Message** e clique em **Send**. A página simula o publicador `dev` do ambiente de desenvolvimento. As mensagens chegam à caixa real dos aparelhos aprovados em `private`.
 
 ## Receber no PWA
 
