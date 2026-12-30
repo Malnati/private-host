@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "node --test --test-reporter=./tests/report.js tests/*.test.js",
+    "test:worker": "node --test --test-reporter=./tests/report.js tests/worker.test.js tests/release.test.js tests/runtime.test.js",
     "build": "node scripts/release.js build",
     "deploy": "node scripts/release.js deploy"
   },
