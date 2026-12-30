@@ -46,7 +46,7 @@ Para publicar manualmente, autentique o Wrangler na conta do Worker, confira os 
 
 ## Comunidade
 
-Para dúvidas de instalação ou envio, [peça ajuda](https://github.com/Malnati/private-host/issues/new?template=ajuda.yml).
+Use o [GitHub Discussions](https://github.com/Malnati/private-host/discussions) para [tirar dúvidas](https://github.com/Malnati/private-host/discussions/categories/q-a) ou [debater ideias](https://github.com/Malnati/private-host/discussions/categories/ideas).
 
 Consulte o [guia de suporte](SUPPORT.md) e a [declaração de acessibilidade](ACCESSIBILITY.md). Se uma barreira dificultar uma tarefa, [relate o problema](https://github.com/Malnati/private-host/issues/new?template=acessibilidade.yml).
 
