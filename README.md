@@ -44,7 +44,10 @@ Para publicar, autentique o Wrangler na conta do Worker, confira os segredos e e
 
 ## Comunidade
 
-Consulte o [guia de suporte](SUPPORT.md) para tirar dúvidas ou [relate uma barreira de acessibilidade](ACCESSIBILITY.md).
+Para dúvidas de instalação ou envio, [peça ajuda](https://github.com/Malnati/private-host/issues/new?template=ajuda.yml).
+
+Consulte o [guia de suporte](SUPPORT.md) e a [declaração de acessibilidade](ACCESSIBILITY.md). Se uma barreira dificultar uma tarefa, [relate o problema](https://github.com/Malnati/private-host/issues/new?template=acessibilidade.yml).
+
 Para propor mudanças, leia [como contribuir](CONTRIBUTING.md) e o [código de conduta](CODE_OF_CONDUCT.md).
 
 **Suspeita de vulnerabilidade?** Siga a [política de segurança](SECURITY.md) antes de abrir uma issue.
