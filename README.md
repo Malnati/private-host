@@ -40,7 +40,9 @@ npm run build
 
 A suíte usa chaves descartáveis, respostas simuladas de Access e do provedor, Chromium e o pacote do Wrangler em Miniflare. Os testes de publicação executam um substituto local do Wrangler. Nenhum teste precisa das credenciais de produção.
 
-Para publicar, autentique o Wrangler na conta do Worker, confira os segredos e execute `npm run deploy`. Em uma janela privada, confira o redirecionamento para Access. Depois entre com a conta permitida, envie uma mensagem identificável e abra-a no PWA. Se necessário, restaure a versão anterior em **Deployments** e confira novamente a política de acesso e os vínculos.
+O [GitHub Actions](.github/workflows/tests.yml) executa a suíte completa com Chromium nos pull requests e na `main`. O Workers Builds usa Node.js 24 na raiz do repositório e executa `npm run test:worker && npm run build` sem depender do navegador. O comando de produção é `npx wrangler deploy --config wrangler.json --keep-vars`. Confira em **Workers & Pages → private-host → Builds** se o commit publicado corresponde à `main`.
+
+Para publicar manualmente, autentique o Wrangler na conta do Worker, confira os segredos e execute `npm run deploy`. Em uma janela privada, confira o redirecionamento para Access. Depois entre com a conta permitida, envie uma mensagem identificável e abra-a no PWA. Se necessário, restaure a versão anterior em **Deployments** e confira novamente a política de acesso e os vínculos.
 
 ## Comunidade
 
